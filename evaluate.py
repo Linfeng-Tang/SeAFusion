@@ -90,7 +90,8 @@ class MscEval(object):
         # for (i, pred) in enumerate(predictions):
         pred = predictions
         img = np.zeros((pred.shape[0], pred.shape[1], 3), dtype=np.uint8)
-        for cid in range(1, int(predictions.max())):
+        # Include every foreground class; labels outside the palette stay black.
+        for cid in range(1, len(palette)):
             img[pred == cid] = palette[cid]
         img = Image.fromarray(np.uint8(img))
         img.save(save_name)
